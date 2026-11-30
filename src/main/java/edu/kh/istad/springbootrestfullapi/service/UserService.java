@@ -2,6 +2,7 @@ package edu.kh.istad.springbootrestfullapi.service;
 
 import edu.kh.istad.springbootrestfullapi.dto.UserCreateRequest;
 import edu.kh.istad.springbootrestfullapi.dto.UserResponse;
+import edu.kh.istad.springbootrestfullapi.dto.UserUpdateRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -26,5 +27,5 @@ public void deleteById(UUID id);
 
 
 
-
+    UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest);
 }

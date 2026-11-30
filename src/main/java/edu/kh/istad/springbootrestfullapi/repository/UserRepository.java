@@ -11,6 +11,7 @@ import java.util.UUID;
 
 public interface UserRepository extends JpaRepository<User,UUID> {
 
+    List<User> id(UUID id);
 }
 
 

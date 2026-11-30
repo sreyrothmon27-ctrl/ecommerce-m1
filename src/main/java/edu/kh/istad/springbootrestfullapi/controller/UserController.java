@@ -2,6 +2,7 @@ package edu.kh.istad.springbootrestfullapi.controller;
 
 import edu.kh.istad.springbootrestfullapi.dto.UserCreateRequest;
 import edu.kh.istad.springbootrestfullapi.dto.UserResponse;
+import edu.kh.istad.springbootrestfullapi.dto.UserUpdateRequest;
 import edu.kh.istad.springbootrestfullapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,13 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+
+    @PatchMapping("/{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest userUpdateRequest){
+        return userService.updateById(id,userUpdateRequest);
+    }
 
    @ResponseStatus(HttpStatus.NO_CONTENT)
 
