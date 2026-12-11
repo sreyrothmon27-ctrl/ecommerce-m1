@@ -18,14 +18,16 @@ public class User {
 
     @Column(unique = true, nullable = false, length = 50)
     private String username;
+
     @Column(nullable = false)
     private String password;
-    @Column(nullable = false)
-    private String fullname;
+
+    @Column(name = "fullname", nullable = false) // Keeps the DB column name as 'fullname'
+    private String fullName;
+
     @Column(nullable = false)
     private Boolean isActive;
 
     @OneToOne(mappedBy = "user")
     private Customer customer;
 }
-
